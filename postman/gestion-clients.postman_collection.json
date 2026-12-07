@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Gestion clients - Cabinet d'avocats",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }],
+  "item": [
+    {
+      "name": "Ajouter un client",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Alaoui\",\n  \"prenom\": \"Youssef\",\n  \"email\": \"youssef.alaoui@mail.com\",\n  \"telephone\": \"0612345678\",\n  \"adresse\": \"12 rue Hassan II, Fès\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/clients", "host": ["{{baseUrl}}"], "path": ["api", "clients"] }
+      }
+    },
+    {
+      "name": "Lister les clients",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/clients", "host": ["{{baseUrl}}"], "path": ["api", "clients"] }
+      }
+    },
+    {
+      "name": "Consulter un client par id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/clients/1", "host": ["{{baseUrl}}"], "path": ["api", "clients", "1"] }
+      }
+    },
+    {
+      "name": "Rechercher par nom",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/search?nom=Alaoui",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "search"],
+          "query": [{ "key": "nom", "value": "Alaoui" }]
+        }
+      }
+    },
+    {
+      "name": "Modifier un client",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Alaoui\",\n  \"prenom\": \"Youssef\",\n  \"email\": \"y.alaoui@mail.com\",\n  \"telephone\": \"0698765432\",\n  \"adresse\": \"5 avenue Mohammed V, Rabat\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/clients/1", "host": ["{{baseUrl}}"], "path": ["api", "clients", "1"] }
+      }
+    },
+    {
+      "name": "Supprimer un client",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/clients/1", "host": ["{{baseUrl}}"], "path": ["api", "clients", "1"] }
+      }
+    }
+  ]
+}
